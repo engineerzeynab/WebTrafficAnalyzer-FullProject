@@ -1,0 +1,358 @@
+﻿<Window x:Class="WebTrafficAnalyzer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Web Traffic Analyzer"
+        Height="700"
+        Width="1200"
+        MinHeight="600"
+        MinWidth="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F7FA">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="#172B4D">
+            <StackPanel>
+                <TextBlock Text="Web Traffic"
+                           Foreground="White"
+                           FontSize="25"
+                           FontWeight="Bold"
+                           Margin="20,30,10,5"/>
+
+                <TextBlock Text="ANALYZER"
+                           Foreground="#AAB8D0"
+                           FontSize="12"
+                           Margin="22,0,10,35"/>
+
+                <Button Content="Dashboard"
+                        Height="50"
+                        Margin="15,5"
+                        Background="#2D8CFF"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontSize="15"/>
+
+                <Button Content="Visitors"
+                        Height="50"
+                        Margin="15,5"
+                        Background="Transparent"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontSize="15"
+                        Click="VisitorsButton_Click"/>
+
+                <Button Content="Page Views"
+                        Height="50"
+                        Margin="15,5"
+                        Background="Transparent"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontSize="15"
+                        Click="PageViewsButton_Click"/>
+
+                <Button Content="Traffic Sources"
+                        Height="50"
+                        Margin="15,5"
+                        Background="Transparent"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontSize="15"
+                        Click="TrafficSourcesButton_Click"/>
+
+                <Button Content="Reports"
+                        Height="50"
+                        Margin="15,5"
+                        Background="Transparent"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontSize="15"
+                        Click="ReportsButton_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Dashboard -->
+        <ScrollViewer Grid.Column="1"
+                      VerticalScrollBarVisibility="Auto">
+
+            <StackPanel Margin="30">
+
+                <TextBlock Text="Dashboard"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Foreground="#172B4D"/>
+
+                <TextBlock Text="Welcome to Web Traffic Analyzer"
+                           FontSize="14"
+                           Foreground="#7A869A"
+                           Margin="0,5,0,20"/>
+
+                <!-- Date Filter -->
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Margin="0,0,5,20">
+
+                    <TextBlock Text="Filter Period:"
+                               VerticalAlignment="Center"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="#172B4D"
+                               Margin="0,0,10,0"/>
+
+                    <ComboBox x:Name="DateFilterComboBox"
+                              Width="170"
+                              Height="38"
+                              FontSize="14"
+                              SelectedIndex="1"
+                              SelectionChanged="DateFilterComboBox_SelectionChanged">
+
+                        <ComboBoxItem Content="Today"/>
+                        <ComboBoxItem Content="This Week"/>
+                        <ComboBoxItem Content="This Month"/>
+                        <ComboBoxItem Content="All Time"/>
+
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Statistics Cards -->
+                <UniformGrid Columns="3" Margin="0,0,0,25">
+
+                    <Border Background="White"
+                            CornerRadius="10"
+                            Padding="20"
+                            Margin="5">
+                        <StackPanel>
+                            <TextBlock Text="Total Visitors"
+                                       Foreground="#7A869A"
+                                       FontSize="14"/>
+
+                            <TextBlock x:Name="VisitorsValueText"
+                                       Text="1,250"
+                                       Foreground="#2D8CFF"
+                                       FontSize="30"
+                                       FontWeight="Bold"
+                                       Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="White"
+                            CornerRadius="10"
+                            Padding="20"
+                            Margin="5">
+                        <StackPanel>
+                            <TextBlock Text="Page Views"
+                                       Foreground="#7A869A"
+                                       FontSize="14"/>
+
+                            <TextBlock x:Name="PageViewsValueText"
+                                       Text="3,480"
+                                       Foreground="#20A779"
+                                       FontSize="30"
+                                       FontWeight="Bold"
+                                       Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="White"
+                            CornerRadius="10"
+                            Padding="20"
+                            Margin="5">
+                        <StackPanel>
+                            <TextBlock Text="Bounce Rate"
+                                       Foreground="#7A869A"
+                                       FontSize="14"/>
+
+                            <TextBlock x:Name="BounceRateValueText"
+                                       Text="35%"
+                                       Foreground="#E69A32"
+                                       FontSize="30"
+                                       FontWeight="Bold"
+                                       Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                </UniformGrid>
+
+                <!-- Traffic Analytics -->
+                <Border Background="White"
+                        CornerRadius="10"
+                        Padding="25"
+                        Margin="5">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Traffic Analytics"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Foreground="#172B4D"
+                                   Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Website traffic overview"
+                                   FontSize="14"
+                                   Foreground="#7A869A"
+                                   Margin="0,0,0,25"/>
+
+                        <TextBlock Text="Weekly Visitors"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,15"/>
+
+                        <UniformGrid Columns="7" Height="170">
+
+                            <StackPanel VerticalAlignment="Bottom"
+                                        HorizontalAlignment="Center">
+                                <Border x:Name="MondayBar"
+                                        Height="75"
+                                        Width="30"
+                                        Background="#2D8CFF"
+                                        CornerRadius="5,5,0,0"/>
+                                <TextBlock Text="Mon" Margin="0,8"/>
+                            </StackPanel>
+
+                            <StackPanel VerticalAlignment="Bottom"
+                                        HorizontalAlignment="Center">
+                                <Border x:Name="TuesdayBar"
+                                        Height="110"
+                                        Width="30"
+                                        Background="#2D8CFF"
+                                        CornerRadius="5,5,0,0"/>
+                                <TextBlock Text="Tue" Margin="0,8"/>
+                            </StackPanel>
+
+                            <StackPanel VerticalAlignment="Bottom"
+                                        HorizontalAlignment="Center">
+                                <Border x:Name="WednesdayBar"
+                                        Height="90"
+                                        Width="30"
+                                        Background="#2D8CFF"
+                                        CornerRadius="5,5,0,0"/>
+                                <TextBlock Text="Wed" Margin="0,8"/>
+                            </StackPanel>
+
+                            <StackPanel VerticalAlignment="Bottom"
+                                        HorizontalAlignment="Center">
+                                <Border x:Name="ThursdayBar"
+                                        Height="135"
+                                        Width="30"
+                                        Background="#2D8CFF"
+                                        CornerRadius="5,5,0,0"/>
+                                <TextBlock Text="Thu" Margin="0,8"/>
+                            </StackPanel>
+
+                            <StackPanel VerticalAlignment="Bottom"
+                                        HorizontalAlignment="Center">
+                                <Border x:Name="FridayBar"
+                                        Height="100"
+                                        Width="30"
+                                        Background="#2D8CFF"
+                                        CornerRadius="5,5,0,0"/>
+                                <TextBlock Text="Fri" Margin="0,8"/>
+                            </StackPanel>
+
+                            <StackPanel VerticalAlignment="Bottom"
+                                        HorizontalAlignment="Center">
+                                <Border x:Name="SaturdayBar"
+                                        Height="150"
+                                        Width="30"
+                                        Background="#2D8CFF"
+                                        CornerRadius="5,5,0,0"/>
+                                <TextBlock Text="Sat" Margin="0,8"/>
+                            </StackPanel>
+
+                            <StackPanel VerticalAlignment="Bottom"
+                                        HorizontalAlignment="Center">
+                                <Border x:Name="SundayBar"
+                                        Height="120"
+                                        Width="30"
+                                        Background="#2D8CFF"
+                                        CornerRadius="5,5,0,0"/>
+                                <TextBlock Text="Sun" Margin="0,8"/>
+                            </StackPanel>
+
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Recent Activity -->
+                <Border Background="White"
+                        CornerRadius="10"
+                        Padding="25"
+                        Margin="5,20,5,5">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Recent Activity"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Foreground="#172B4D"
+                                   Margin="0,0,0,20"/>
+
+                        <Border BorderBrush="#E5E9F0"
+                                BorderThickness="0,0,0,1"
+                                Padding="0,0,0,15">
+                            <StackPanel>
+                                <TextBlock Text="New Visitor"
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
+                                           Foreground="#172B4D"/>
+                                <TextBlock Text="A new visitor visited your website."
+                                           FontSize="13"
+                                           Foreground="#7A869A"
+                                           Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border BorderBrush="#E5E9F0"
+                                BorderThickness="0,0,0,1"
+                                Padding="0,15,0,15">
+                            <StackPanel>
+                                <TextBlock Text="Page View"
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
+                                           Foreground="#172B4D"/>
+                                <TextBlock Text="A visitor viewed the Home Page."
+                                           FontSize="13"
+                                           Foreground="#7A869A"
+                                           Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border BorderBrush="#E5E9F0"
+                                BorderThickness="0,0,0,1"
+                                Padding="0,15,0,15">
+                            <StackPanel>
+                                <TextBlock Text="Traffic Source"
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
+                                           Foreground="#172B4D"/>
+                                <TextBlock Text="A visitor arrived from Google."
+                                           FontSize="13"
+                                           Foreground="#7A869A"
+                                           Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Padding="0,15,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Page Activity"
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
+                                           Foreground="#172B4D"/>
+                                <TextBlock Text="A visitor opened the Contact Us page."
+                                           FontSize="13"
+                                           Foreground="#7A869A"
+                                           Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

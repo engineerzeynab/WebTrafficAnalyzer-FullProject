@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../WebTrafficAnalyzer.API/WebTrafficAnalyzer.API.csproj" Id="eb2fef33-9c2f-4dcc-a10f-04598e34b1d5" />
+  <Project Path="WebTrafficAnalyzer.csproj" />
+</Solution>
